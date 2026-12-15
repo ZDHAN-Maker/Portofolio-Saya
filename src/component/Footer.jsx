@@ -1,27 +1,32 @@
-const Footer = () => {
+import { translations } from "../translations";
+
+const Footer = ({ lang }) => {
+  const t = translations[lang];
+
   return (
     <footer className="mt-24 py-8 border-t border-white/10 flex md:flex-row flex-col gap-6 md:gap-0 justify-between items-center text-sm">
       <div className="flex flex-col md:items-start items-center gap-1">
         <a href="#beranda" className="text-xl font-bold text-white">
           Zidhan<span className="text-violet-400">.dev</span>
         </a>
-        <p className="text-zinc-500 text-xs">
-          Built with React, Tailwind CSS &amp; Vite.
-        </p>
+        <p className="text-zinc-500 text-xs">{t.footer.note}</p>
       </div>
 
       <div className="flex flex-wrap justify-center gap-6 text-zinc-400">
         <a href="#beranda" className="hover:text-white transition-colors duration-300">
-          Beranda
+          {t.nav.beranda}
         </a>
         <a href="#tentang" className="hover:text-white transition-colors duration-300">
-          Tentang
+          {t.nav.tentang}
+        </a>
+        <a href="#pengalaman" className="hover:text-white transition-colors duration-300">
+          {t.nav.pengalaman}
         </a>
         <a href="#proyek" className="hover:text-white transition-colors duration-300">
-          Proyek
+          {t.nav.proyek}
         </a>
         <a href="#kontak" className="hover:text-white transition-colors duration-300">
-          Kontak
+          {t.nav.kontak}
         </a>
       </div>
 

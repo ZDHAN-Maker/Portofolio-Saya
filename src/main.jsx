@@ -2,8 +2,6 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.jsx";
-import Navbar from "./component/Navbar.jsx";
-import Footer from "./component/Footer.jsx";
 import PreLoader from "./component/PreLoader.jsx";
 
 import "remixicon/fonts/remixicon.css";
@@ -28,9 +26,7 @@ createRoot(document.getElementById("root")).render(
         className="pointer-events-none fixed inset-x-0 top-0 -z-0 h-[520px] bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(124,58,237,0.22),transparent)]"
       />
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Navbar />
         <App />
-        <Footer />
       </div>
     </div>
   </StrictMode>

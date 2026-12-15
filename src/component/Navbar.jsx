@@ -1,27 +1,33 @@
 import { useState, useEffect } from "react";
+import { translations } from "../translations";
 
-const navLinks = [
-  { href: "#beranda", id: "beranda", label: "Beranda" },
-  { href: "#tentang", id: "tentang", label: "Tentang" },
-  { href: "#proyek", id: "proyek", label: "Proyek" },
-  { href: "#kontak", id: "kontak", label: "Kontak" },
-];
+const sectionIds = ["beranda", "tentang", "pengalaman", "proyek", "kontak"];
 
-const Navbar = () => {
+const Navbar = ({ lang, setLang }) => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState("beranda");
+
+  const t = translations[lang].nav;
+
+  const navLinks = [
+    { href: "#beranda", id: "beranda", label: t.beranda },
+    { href: "#tentang", id: "tentang", label: t.tentang },
+    { href: "#pengalaman", id: "pengalaman", label: t.pengalaman },
+    { href: "#proyek", id: "proyek", label: t.proyek },
+    { href: "#kontak", id: "kontak", label: t.kontak },
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
 
-      const scrollPos = window.scrollY + 140;
+      const scrollPos = window.scrollY + 150;
       let current = "beranda";
-      for (const item of navLinks) {
-        const el = document.getElementById(item.id);
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
         if (el && el.offsetTop <= scrollPos) {
-          current = item.id;
+          current = id;
         }
       }
       setActiveId(current);
@@ -37,7 +43,7 @@ const Navbar = () => {
       <nav
         className={`flex items-center justify-between px-4 sm:px-6 py-3 rounded-2xl transition-all duration-500 ${
           scrolled || menuOpen
-            ? "bg-zinc-900/80 backdrop-blur-xl border border-white/10 shadow-lg shadow-black/30"
+            ? "bg-zinc-900/85 backdrop-blur-xl border border-white/10 shadow-lg shadow-black/30"
             : "bg-transparent border border-transparent"
         }`}
       >
@@ -50,7 +56,7 @@ const Navbar = () => {
         </a>
 
         {/* Desktop menu */}
-        <ul className="hidden md:flex items-center gap-1.5">
+        <ul className="hidden lg:flex items-center gap-1">
           {navLinks.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -70,31 +76,61 @@ const Navbar = () => {
           })}
         </ul>
 
-        <div className="hidden md:flex items-center gap-2">
+        <div className="flex items-center gap-2">
+          {/* Language Switcher */}
+          <div
+            role="group"
+            aria-label="Language switcher"
+            className="inline-flex items-center rounded-xl border border-white/10 bg-white/5 p-0.5 text-xs font-mono"
+          >
+            <button
+              type="button"
+              onClick={() => setLang("id")}
+              className={`px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                lang === "id"
+                  ? "bg-violet-600 text-white font-semibold"
+                  : "text-zinc-400 hover:text-white"
+              }`}
+            >
+              ID
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang("en")}
+              className={`px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                lang === "en"
+                  ? "bg-violet-600 text-white font-semibold"
+                  : "text-zinc-400 hover:text-white"
+              }`}
+            >
+              EN
+            </button>
+          </div>
+
           <a
             href="#kontak"
-            className="px-4 py-2 rounded-xl text-sm font-medium bg-violet-600 hover:bg-violet-500 text-white transition-colors duration-300"
+            className="hidden lg:inline-flex px-4 py-2 rounded-xl text-sm font-medium bg-violet-600 hover:bg-violet-500 text-white transition-colors duration-300"
           >
-            Hubungi Saya
+            {t.cta}
           </a>
-        </div>
 
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((prev) => !prev)}
-          className="md:hidden p-2 rounded-xl border border-white/10 bg-white/5 text-zinc-200 hover:bg-white/10 transition-colors cursor-pointer"
-        >
-          <i className={`${menuOpen ? "ri-close-line" : "ri-menu-3-line"} text-xl`} />
-        </button>
+          {/* Mobile toggle */}
+          <button
+            type="button"
+            aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="lg:hidden p-2 rounded-xl border border-white/10 bg-white/5 text-zinc-200 hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            <i className={`${menuOpen ? "ri-close-line" : "ri-menu-3-line"} text-xl`} />
+          </button>
+        </div>
       </nav>
 
       {/* Mobile drawer */}
       <div
-        className={`md:hidden overflow-hidden transition-all duration-500 ease-out ${
-          menuOpen ? "max-h-72 opacity-100 mt-2" : "max-h-0 opacity-0 pointer-events-none"
+        className={`lg:hidden overflow-hidden transition-all duration-500 ease-out ${
+          menuOpen ? "max-h-80 opacity-100 mt-2" : "max-h-0 opacity-0 pointer-events-none"
         }`}
       >
         <ul className="flex flex-col gap-1 p-3 rounded-2xl border border-white/10 bg-zinc-900/95 backdrop-blur-xl shadow-xl shadow-black/40">
