@@ -17,6 +17,9 @@ function App() {
   const [activeProject, setActiveProject] = useState(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [showTopBtn, setShowTopBtn] = useState(false);
+  const [formData, setFormData] = useState({ nama: "", email: "", pesan: "" });
+  const [submitting, setSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
 
   useEffect(() => {
     const onScroll = () => setShowTopBtn(window.scrollY > 450);
@@ -46,6 +49,47 @@ function App() {
       setTimeout(() => setCopiedEmail(false), 2200);
     } catch {
       setCopiedEmail(false);
+    }
+  };
+
+  const handleContactSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          nama: formData.nama,
+          email: formData.email,
+          pesan: formData.pesan,
+          _subject: `Pesan Portofolio dari ${formData.nama}`,
+        }),
+      });
+
+      const result = await response.json();
+      if (!response.ok || result.success === "false") {
+        throw new Error("Gagal mengirim pesan");
+      }
+
+      setSubmitStatus({
+        type: "success",
+        message: "Pesan berhasil terkirim! Terima kasih sudah menghubungi saya.",
+      });
+      setFormData({ nama: "", email: "", pesan: "" });
+    } catch {
+      setSubmitStatus({
+        type: "error",
+        message:
+          "Gagal mengirim pesan lewat form. Silakan coba lagi atau salin email di samping.",
+      });
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -518,8 +562,7 @@ function App() {
 
           {/* Right Form Column */}
           <form
-            action={`https://formsubmit.co/${EMAIL}`}
-            method="POST"
+            onSubmit={handleContactSubmit}
             className="lg:col-span-7 p-6 sm:p-8 rounded-2xl border border-white/10 bg-zinc-900/60 backdrop-blur-md"
             autoComplete="off"
             data-aos="fade-up"
@@ -535,6 +578,10 @@ function App() {
                     id="nama"
                     type="text"
                     name="nama"
+                    value={formData.nama}
+                    onChange={(e) =>
+                      setFormData((prev) => ({ ...prev, nama: e.target.value }))
+                    }
                     placeholder="Masukkan Nama"
                     className="w-full border border-white/10 bg-zinc-950/70 p-3 rounded-xl text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-violet-500 transition-colors"
                     required
@@ -548,6 +595,10 @@ function App() {
                     id="email"
                     type="email"
                     name="email"
+                    value={formData.email}
+                    onChange={(e) =>
+                      setFormData((prev) => ({ ...prev, email: e.target.value }))
+                    }
                     placeholder="nama@email.com"
                     className="w-full border border-white/10 bg-zinc-950/70 p-3 rounded-xl text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-violet-500 transition-colors"
                     required
@@ -563,18 +614,49 @@ function App() {
                   name="pesan"
                   id="pesan"
                   rows="5"
+                  value={formData.pesan}
+                  onChange={(e) =>
+                    setFormData((prev) => ({ ...prev, pesan: e.target.value }))
+                  }
                   className="w-full border border-white/10 bg-zinc-950/70 p-3 rounded-xl text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-violet-500 transition-colors"
                   placeholder="Ceritakan kebutuhan atau pesanmu di sini..."
                   required
                 />
               </div>
 
+              {submitStatus && (
+                <div
+                  role="status"
+                  className={`flex items-start gap-2.5 p-3.5 rounded-xl text-sm border ${
+                    submitStatus.type === "success"
+                      ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+                      : "bg-rose-500/10 border-rose-500/30 text-rose-300"
+                  }`}
+                >
+                  <i
+                    className={`${
+                      submitStatus.type === "success"
+                        ? "ri-checkbox-circle-line"
+                        : "ri-error-warning-line"
+                    } text-lg shrink-0 mt-0.5`}
+                  />
+                  <span>{submitStatus.message}</span>
+                </div>
+              )}
+
               <button
                 type="submit"
-                className="bg-violet-600 hover:bg-violet-500 p-3.5 rounded-xl w-full font-semibold text-sm sm:text-base text-white cursor-pointer transition-colors duration-300 shadow-lg shadow-violet-600/20 inline-flex items-center justify-center gap-2"
+                disabled={submitting}
+                className="bg-violet-600 hover:bg-violet-500 disabled:opacity-60 disabled:cursor-not-allowed p-3.5 rounded-xl w-full font-semibold text-sm sm:text-base text-white cursor-pointer transition-colors duration-300 shadow-lg shadow-violet-600/20 inline-flex items-center justify-center gap-2"
               >
-                <i className="ri-send-plane-line" />
-                Kirim Pesan
+                <i
+                  className={
+                    submitting
+                      ? "ri-loader-4-line animate-spin"
+                      : "ri-send-plane-line"
+                  }
+                />
+                {submitting ? "Mengirim Pesan..." : "Kirim Pesan"}
               </button>
             </div>
           </form>

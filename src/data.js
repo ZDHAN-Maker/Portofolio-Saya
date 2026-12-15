@@ -1,5 +1,5 @@
 const Image = {
-  HeroImage: "/assets/Me New.png",
+  HeroImage: "/assets/Me Dark.jpg",
 };
 
 export default Image;
@@ -215,6 +215,48 @@ export const listTools = [
     nama: "Vite",
     ket: "Build Tool",
     kategori: "Frontend",
+  },
+  {
+    id: 30,
+    gambar: "/assets/tools/typescript.svg",
+    nama: "TypeScript",
+    ket: "Typed JavaScript",
+    kategori: "Frontend",
+  },
+  {
+    id: 31,
+    gambar: "/assets/tools/supabase.svg",
+    nama: "Supabase",
+    ket: "BaaS & PostgreSQL",
+    kategori: "Backend & DB",
+  },
+  {
+    id: 32,
+    gambar: "/assets/tools/redux.svg",
+    nama: "Redux Toolkit",
+    ket: "State Management",
+    kategori: "Frontend",
+  },
+  {
+    id: 33,
+    gambar: "/assets/tools/capacitor.svg",
+    nama: "Capacitor",
+    ket: "Native Android Bridge",
+    kategori: "Frontend",
+  },
+  {
+    id: 34,
+    gambar: "/assets/tools/leaflet.svg",
+    nama: "Leaflet",
+    ket: "Interactive Maps",
+    kategori: "Frontend",
+  },
+  {
+    id: 35,
+    gambar: "/assets/tools/vercel.svg",
+    nama: "Vercel",
+    ket: "Cloud Deployment",
+    kategori: "Design & Tools",
   },
 ];
 
