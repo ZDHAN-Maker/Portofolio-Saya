@@ -1,56 +1,79 @@
 import { useState, useEffect } from "react";
 
+const navLinks = [
+  { href: "#beranda", label: "Beranda" },
+  { href: "#tentang", label: "Tentang" },
+  { href: "#proyek", label: "Proyek" },
+  { href: "#kontak", label: "Kontak" },
+];
+
 const Navbar = () => {
-  const [active, setActive] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 150) {
-        setActive(true);
-      } else {
-        setActive(false);
-      }
+      setScrolled(window.scrollY > 40);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
   return (
-    <div className="navbar py-7 flex items-center justify-between">
-      <div className="logo">
-        <h1 className="text-5xl font-bold bg-white text-black p-1 md:bg-transparent md:text-white">
-          Portofolio
-        </h1>
-      </div>
-      <ul
-        className={`menu flex items-center sm:gap-10 gap-4 md:static fixed left-1/2 -translate-x-1/2 md:translate-x-0 md:opacity-100 bg-white/30 backdrop-blur-md p-4 rounded-br-2xl rounded-bl-2xl md:bg-transparent transition-all md:transition-none z-40 ${
-          active ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 "
-        }`}
-      >
-        <li>
-          <a href="#beranda" className="sm:text-2xl text-base font-medium text-white">
-            Beranda
-          </a>
-        </li>
-        <li>
-          <a href="#tentang" className="sm:text-2xl text-base font-medium text-white">
-            Tentang
-          </a>
-        </li>
-        <li>
-          <a href="#proyek" className="sm:text-2xl text-base font-medium text-white">
-            Proyek
-          </a>
-        </li>
-        <li>
-          <a href="#kontak" className="sm:text-2xl text-base font-medium text-white">
-            Kontak
-          </a>
-        </li>
-      </ul>
-    </div>
+    <header
+      className={`sticky top-0 z-40 transition-colors duration-200 ${
+        scrolled
+          ? "bg-zinc-900/85 backdrop-blur-md border-b border-zinc-800/80"
+          : "bg-transparent"
+      }`}
+    >
+      <nav className="py-4 sm:py-5 flex items-center justify-between">
+        <a href="#beranda" className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+          Portofolio<span className="text-violet-500">.</span>
+        </a>
+
+        <button
+          type="button"
+          aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((prev) => !prev)}
+          className="md:hidden p-2 rounded-lg border border-zinc-700 text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+        >
+          <i className={`${menuOpen ? "ri-close-line" : "ri-menu-3-line"} text-xl`} />
+        </button>
+
+        <ul className="hidden md:flex items-center gap-8">
+          {navLinks.map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                className="text-base lg:text-lg font-medium text-zinc-300 hover:text-violet-400 transition-colors"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {menuOpen && (
+        <ul className="md:hidden flex flex-col gap-2 pb-4 pt-2 border-t border-zinc-800 bg-zinc-900/95 backdrop-blur-md">
+          {navLinks.map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className="block py-2 px-3 rounded-lg text-base font-medium text-zinc-200 hover:bg-zinc-800 hover:text-violet-400 transition-colors"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </header>
   );
 };
 
