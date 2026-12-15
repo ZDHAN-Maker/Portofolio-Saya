@@ -5,11 +5,11 @@ const Image = {
 export default Image;
 
 export const toolCategories = [
-  "Semua",
-  "Frontend",
-  "Backend & DB",
-  "AI & Data",
-  "Design & Tools",
+  { id: "Semua", labelId: "Semua", labelEn: "All" },
+  { id: "Frontend", labelId: "Frontend", labelEn: "Frontend" },
+  { id: "Backend & DB", labelId: "Backend & DB", labelEn: "Backend & DB" },
+  { id: "AI & Data", labelId: "AI & Data", labelEn: "AI & Data" },
+  { id: "Design & Tools", labelId: "Design & Tools", labelEn: "Design & Tools" },
 ];
 
 export const listTools = [
@@ -261,10 +261,10 @@ export const listTools = [
 ];
 
 export const projectCategories = [
-  "Semua",
-  "Full-Stack & SaaS",
-  "Frontend & PWA",
-  "UI/UX",
+  { id: "Semua", labelId: "Semua", labelEn: "All" },
+  { id: "Full-Stack & SaaS", labelId: "Full-Stack & SaaS", labelEn: "Full-Stack & SaaS" },
+  { id: "Frontend & PWA", labelId: "Frontend & PWA", labelEn: "Frontend & PWA" },
+  { id: "UI/UX", labelId: "UI/UX", labelEn: "UI/UX" },
 ];
 
 export const listProyek = [
@@ -274,7 +274,23 @@ export const listProyek = [
     nama: "D'Cash — Finance App",
     kategori: "Full-Stack & SaaS",
     featured: true,
+    year: "2026",
+    roleId: "Full-Stack Developer",
+    roleEn: "Full-Stack Developer",
     desk: "Aplikasi pelacakan keuangan personal dan operasional berbasis PWA dengan integrasi Telegram Bot, visualisasi grafik Recharts, export laporan Excel, serta dukungan build Android menggunakan Capacitor.",
+    deskEn: "Personal and operational finance tracking PWA integrated with a Telegram Bot, interactive Recharts analytics, Excel report exports, and native Android packaging via Capacitor.",
+    featuresId: [
+      "Pencatatan transaksi cepat lewat Telegram Bot & dashboard web PWA",
+      "Visualisasi arus kas & kategori pengeluaran interaktif dengan Recharts",
+      "Export laporan keuangan ke format Excel (.xlsx) menggunakan ExcelJS",
+      "Dukungan build Android native menggunakan Capacitor & backend Supabase",
+    ],
+    featuresEn: [
+      "Fast expense logging via Telegram Bot synced with the web PWA",
+      "Interactive cashflow and category charts powered by Recharts",
+      "One-click financial report export to Excel (.xlsx) via ExcelJS",
+      "Native Android packaging with Capacitor backed by Supabase & Vercel API",
+    ],
     tools: ["TypeScript", "React 18", "Vite", "Tailwind", "Supabase", "Recharts", "ExcelJS", "Capacitor"],
     demoUrl: "https://finance-app-zdn.vercel.app",
     repoUrl: "https://github.com/ZDHAN-Maker/Finance_App",
@@ -285,7 +301,23 @@ export const listProyek = [
     nama: "D'Gym — Personal Fitness OS",
     kategori: "Full-Stack & SaaS",
     featured: true,
+    year: "2026",
+    roleId: "Full-Stack Developer",
+    roleEn: "Full-Stack Developer",
     desk: "Platform kebugaran pribadi (nutrisi, latihan, recovery, tubuh, goals, analytics, AI coach) yang dibangun di atas Next.js 15, TypeScript, Supabase, dan Vercel.",
+    deskEn: "All-in-one personal fitness OS covering nutrition, workout tracking, recovery, body metrics, goal analytics, and an AI coach built on Next.js 15, TypeScript, and Supabase.",
+    featuresId: [
+      "Pelacakan nutrisi harian, makro, jadwal latihan, dan progres beban",
+      "Pemantauan recovery (tidur, hidrasi, berat badan) terhubung ke analitik",
+      "AI Coach terintegrasi untuk rekomendasi latihan & target pribadi",
+      "Autentikasi aman & database PostgreSQL real-time dengan Supabase",
+    ],
+    featuresEn: [
+      "Daily nutrition, macro logging, workout plans, and progressive overload tracking",
+      "Recovery monitoring (sleep, hydration, body weight) tied to performance analytics",
+      "Integrated AI Coach for personalized training and goal recommendations",
+      "Secure auth and PostgreSQL persistence powered by Supabase & Next.js 15",
+    ],
     tools: ["TypeScript", "Next.js 15", "Supabase", "Vercel", "Recharts", "Capacitor"],
     demoUrl: "https://d-fitness-two.vercel.app",
     repoUrl: "https://github.com/ZDHAN-Maker/D-Fitness",
@@ -296,7 +328,23 @@ export const listProyek = [
     nama: "D'Maps — Offline Navigation",
     kategori: "Frontend & PWA",
     featured: true,
+    year: "2026",
+    roleId: "Frontend & PWA Engineer",
+    roleEn: "Frontend & PWA Engineer",
     desk: "Aplikasi navigasi dan peta web offline-first berbasis data OpenStreetMap yang tersimpan lokal di IndexedDB browser, lengkap dengan pencarian tempat, rute turn-by-turn, dan pelacakan GPS.",
+    deskEn: "Offline-first web mapping and navigation PWA using OpenStreetMap data stored locally in IndexedDB, supporting offline place search, turn-by-turn routing, and live GPS tracking.",
+    featuresId: [
+      "Peta vektor offline yang dirender langsung dari data IndexedDB tanpa tile server",
+      "Pencarian tempat, jalan, dan kategori fasilitas secara lokal dengan histori",
+      "Kalkulasi rute & instruksi navigasi turn-by-turn (Indonesia & Inggris)",
+      "Deteksi deviasi rute & rerouting otomatis berbasis GPS",
+    ],
+    featuresEn: [
+      "Offline vector map rendering directly from IndexedDB without an external tile server",
+      "Local place, street, and POI search with recent destination history",
+      "Offline turn-by-turn routing with Indonesian & English voice/card instructions",
+      "Live GPS tracking with deviation detection and automatic offline rerouting",
+    ],
     tools: ["TypeScript", "React", "Vite", "Leaflet", "PWA", "IndexedDB"],
     demoUrl: "https://d-maps.vercel.app",
     repoUrl: "https://github.com/ZDHAN-Maker/D-Maps",
@@ -307,7 +355,21 @@ export const listProyek = [
     nama: "ThreadNews — Forum App",
     kategori: "Frontend & PWA",
     featured: true,
+    year: "2026",
+    roleId: "Frontend Developer",
+    roleEn: "Frontend Developer",
     desk: "Aplikasi web forum diskusi dan thread interaktif dengan filter kategori populer, leaderboard kontributor, autentikasi pengguna, serta manajemen state menggunakan Redux Toolkit.",
+    deskEn: "Interactive community discussion and thread forum app featuring popular topic filters, contributor leaderboards, authentication, and centralized state management with Redux Toolkit.",
+    featuresId: [
+      "Manajemen state global terstruktur dengan Redux Toolkit & async thunks",
+      "Filter thread berdasarkan kategori populer, voting komentar, dan leaderboard",
+      "Dilengkapi unit testing (Jest & React Testing Library) serta E2E Cypress",
+    ],
+    featuresEn: [
+      "Structured global state architecture using Redux Toolkit and async thunks",
+      "Topic category filtering, thread/comment voting, and contributor leaderboard",
+      "Covered with unit/integration tests (Jest + RTL) and Cypress E2E suite",
+    ],
     tools: ["JavaScript", "React", "Vite", "Redux Toolkit", "Tailwind CSS"],
     demoUrl: "https://thread-news-nine.vercel.app",
     repoUrl: "https://github.com/ZDHAN-Maker/-ThreadNews",
@@ -318,7 +380,21 @@ export const listProyek = [
     nama: "Asah Project — Full-Stack Collection",
     kategori: "Full-Stack & SaaS",
     featured: true,
+    year: "2025–2026",
+    roleId: "Full-Stack Cohort Participant",
+    roleEn: "Full-Stack Cohort Participant",
     desk: "Kumpulan proyek full-stack web dan REST API yang dibangun selama program Asah by Dicoding x Accenture, meliputi aplikasi React, Bookshelf & OpenMusic API dengan Node.js/Hapi, serta pengujian Postman.",
+    deskEn: "Collection of full-stack web applications and REST APIs built during the Asah by Dicoding x Accenture program, including React apps, Bookshelf & OpenMusic APIs on Node.js/Hapi, and Postman test suites.",
+    featuresId: [
+      "Membangun RESTful API terstandar dengan Node.js & Hapi (Bookshelf & OpenMusic API)",
+      "Aplikasi catatan & manajemen buku interaktif berbasis React + Vite",
+      "Validasi endpoint & skenario otomatis lengkap via Postman Collections",
+    ],
+    featuresEn: [
+      "Production-style RESTful APIs built with Node.js & Hapi (Bookshelf & OpenMusic API)",
+      "Interactive React + Vite note-taking and bookshelf management frontends",
+      "Automated endpoint verification using comprehensive Postman test collections",
+    ],
     tools: ["JavaScript", "React", "Vite", "Node.js", "Hapi REST API"],
     demoUrl: null,
     repoUrl: "https://github.com/ZDHAN-Maker/Asah-Project",
@@ -329,7 +405,21 @@ export const listProyek = [
     nama: "Website Mentoring Aeterna",
     kategori: "Full-Stack & SaaS",
     featured: false,
+    year: "2025",
+    roleId: "Software Developer Intern",
+    roleEn: "Software Developer Intern",
     desk: "Aeterna Mentoring System adalah platform digital yang mempermudah proses mentoring dengan fitur pairing mentor–mentee, pemantauan progress, jadwal pertemuan, chat, dan export laporan PDF.",
+    deskEn: "Aeterna Mentoring System is a digital tutoring platform streamlining mentor–mentee pairing, progress tracking, session scheduling, real-time chat, and PDF report exports.",
+    featuresId: [
+      "Dikembangkan saat magang di PT Winnicode Garuda Teknologi dari homepage hingga dashboard akademik",
+      "Fitur pairing mentor–mentee, jadwal sesi, chat internal, dan export PDF",
+      "Arsitektur REST API Laravel + MySQL dipadukan dengan frontend React & Vite",
+    ],
+    featuresEn: [
+      "Built during internship at PT Winnicode Garuda Teknologi from landing page to academic portal",
+      "Mentor–mentee pairing, session scheduling, messaging, and PDF progress reports",
+      "Laravel + MySQL REST backend paired with a responsive React + Vite frontend",
+    ],
     tools: ["ReactJS", "Vite", "Tailwind CSS", "Laravel", "PHP", "MySQL"],
     demoUrl: null,
     repoUrl: "https://github.com/ZDHAN-Maker/Sistem-Mentoring",
@@ -340,7 +430,21 @@ export const listProyek = [
     nama: "Website Quiz Generate",
     kategori: "Full-Stack & SaaS",
     featured: false,
+    year: "2025",
+    roleId: "Full-Stack & AI Developer",
+    roleEn: "Full-Stack & AI Developer",
     desk: "Platform evaluasi belajar berbasis AI (LearnCheck!) yang memanfaatkan Gemini untuk menghasilkan soal otomatis sesuai materi, menyajikan kuis adaptif, feedback instan, dan penilaian real-time.",
+    deskEn: "AI-powered formative assessment platform (LearnCheck!) leveraging Gemini to generate adaptive quizzes from course materials with instant feedback and real-time scoring.",
+    featuresId: [
+      "Proyek capstone Asah by Dicoding x Accenture & topik Tugas Akhir S1",
+      "Generasi soal otomatis berbasis materi modul (tutorial_id) dengan level kesulitan adaptif",
+      "Feedback instan dan pencatatan skor peserta secara real-time",
+    ],
+    featuresEn: [
+      "Capstone project for Asah by Dicoding x Accenture & Undergraduate Thesis topic",
+      "Automated quiz generation mapped to course modules with adaptive difficulty levels",
+      "Instant answer feedback and real-time learner comprehension scoring",
+    ],
     tools: ["ReactJS", "Tailwind CSS", "Vite", "Axios", "ExpressJS", "Flask", "Gemini AI"],
     demoUrl: null,
     repoUrl: "https://github.com/ZDHAN-Maker/front-end-dc-02",
@@ -351,7 +455,19 @@ export const listProyek = [
     nama: "Website Perkebunan (DeFarm)",
     kategori: "Frontend & PWA",
     featured: false,
+    year: "2025",
+    roleId: "Frontend Developer",
+    roleEn: "Frontend Developer",
     desk: "DeFarm adalah platform digital untuk memudahkan pengelolaan aktivitas perkebunan dan peternakan secara terintegrasi, mulai dari pemantauan panen, tanaman, hewan ternak, pakan, hingga laporan pertanian.",
+    deskEn: "DeFarm is a digital smart-farming platform designed to manage plantation and livestock operations, covering harvest tracking, crops, feed logs, and agricultural news.",
+    featuresId: [
+      "Dashboard terintegrasi untuk monitoring panen, tanaman, ternak, dan pakan",
+      "Antarmuka responsif dan ringan menggunakan HTML, CSS, dan JavaScript",
+    ],
+    featuresEn: [
+      "Unified dashboard for monitoring harvests, crops, livestock, and feed inventory",
+      "Lightweight responsive web interface built with vanilla HTML, CSS, and JavaScript",
+    ],
     tools: ["HTML", "CSS", "JavaScript"],
     demoUrl: "https://web-de-farm.vercel.app/",
     repoUrl: "https://github.com/ZDHAN-Maker/DeFarm",
@@ -362,7 +478,19 @@ export const listProyek = [
     nama: "Website Gudang",
     kategori: "Full-Stack & SaaS",
     featured: false,
+    year: "2025",
+    roleId: "Full-Stack Developer",
+    roleEn: "Full-Stack Developer",
     desk: "Web gudang untuk memudahkan pengelolaan stok dengan fitur tambah, edit, hapus barang, pencatatan barang masuk dan keluar otomatis, serta notifikasi untuk kemudahan penggunaan.",
+    deskEn: "Warehouse inventory management system with full CRUD item control, automated inbound/outbound stock logging, and low-stock notifications.",
+    featuresId: [
+      "CRUD barang terstruktur dengan pencatatan stok masuk & keluar otomatis",
+      "Notifikasi status stok untuk membantu operasional gudang lebih akurat",
+    ],
+    featuresEn: [
+      "Structured item CRUD with automated inbound and outbound stock logs",
+      "Stock alert notifications to support accurate warehouse operations",
+    ],
     tools: ["Laravel", "PHP", "MySQL"],
     demoUrl: null,
     repoUrl: "https://github.com/ZDHAN-Maker/WebGudang",
@@ -373,7 +501,19 @@ export const listProyek = [
     nama: "Website Perpustakaan",
     kategori: "Full-Stack & SaaS",
     featured: false,
+    year: "2025",
+    roleId: "Full-Stack Developer",
+    roleEn: "Full-Stack Developer",
     desk: "Website manajemen perpustakaan untuk mengelola katalog buku oleh admin, peminjaman buku berdasarkan kategori oleh pengunjung, serta pencatatan data staf.",
+    deskEn: "Library management web app enabling admins to curate book catalogs, visitors to borrow books by category, and staff attendance/records management.",
+    featuresId: [
+      "Pengelolaan katalog buku multi-kategori dan transaksi peminjaman/pengembalian",
+      "Manajemen akun pengunjung serta pencatatan data staf perpustakaan",
+    ],
+    featuresEn: [
+      "Multi-category book catalog management and borrowing/return workflows",
+      "Visitor membership handling and library staff record management",
+    ],
     tools: ["Laravel", "PHP", "MySQL"],
     demoUrl: null,
     repoUrl: "https://github.com/ZDHAN-Maker/Web-Perpustakaan",
@@ -384,7 +524,19 @@ export const listProyek = [
     nama: "Website Jual Beli Part Komputer",
     kategori: "Frontend & PWA",
     featured: false,
+    year: "2025",
+    roleId: "Web Developer",
+    roleEn: "Web Developer",
     desk: "Website katalog komponen PC yang menampilkan informasi detail part komputer beserta harganya, dilengkapi fitur admin untuk menambahkan data part baru secara berkelanjutan.",
+    deskEn: "PC hardware catalog website presenting detailed component specifications and pricing alongside an admin panel for adding new parts.",
+    featuresId: [
+      "Tampilan detail spesifikasi komponen PC lengkap dengan informasi harga",
+      "Panel admin untuk penambahan dan pembaruan daftar part komputer",
+    ],
+    featuresEn: [
+      "Detailed PC component specification cards paired with transparent pricing",
+      "Admin entry workflow to continuously add and update hardware items",
+    ],
     tools: ["HTML", "CSS", "JavaScript"],
     demoUrl: null,
     repoUrl: "https://github.com/ZDHAN-Maker/WebJualKomputer",
@@ -395,7 +547,19 @@ export const listProyek = [
     nama: "Website LMS Sekolah",
     kategori: "Full-Stack & SaaS",
     featured: false,
+    year: "2025",
+    roleId: "LMS Administrator & Developer",
+    roleEn: "LMS Administrator & Developer",
     desk: "Website Learning Management System (LMS) untuk mengelola sistem pembelajaran daring di sebuah sekolah di Jambi menggunakan Moodle.",
+    deskEn: "School Learning Management System (LMS) built and customized on Moodle to manage online courses, assignments, and student workflows in Jambi.",
+    featuresId: [
+      "Konfigurasi platform e-learning berbasis Moodle untuk kebutuhan sekolah di Jambi",
+      "Pengelolaan kelas, materi pembelajaran, tugas, dan akses siswa/guru",
+    ],
+    featuresEn: [
+      "Deployed and tailored Moodle e-learning environment for a school in Jambi",
+      "Structured class management, course materials, quizzes, and user roles",
+    ],
     tools: ["PHP", "Moodle"],
     demoUrl: null,
     repoUrl: "https://github.com/ZDHAN-Maker/LMS_Man",
@@ -406,10 +570,23 @@ export const listProyek = [
     nama: "Tampilan Aplikasi Toko Meubel",
     kategori: "UI/UX",
     featured: false,
+    year: "2025",
+    roleId: "UI/UX Designer",
+    roleEn: "UI/UX Designer",
     desk: "Desain UI/UX Figma untuk aplikasi toko meubel dengan tampilan katalog produk yang bersih dan alur navigasi belanja yang mudah dipahami.",
+    deskEn: "Figma UI/UX prototype for a furniture store application featuring a clean product catalog layout and intuitive shopping navigation flow.",
+    featuresId: [
+      "Desain komponen antarmuka modern untuk katalog produk & halaman detail meubel",
+      "Alur navigasi belanja yang bersih dan siap diteruskan ke tahap implementasi",
+    ],
+    featuresEn: [
+      "Modern UI component design for furniture browsing and product detail views",
+      "Clean, developer-ready shopping flow prototyped in Figma",
+    ],
     tools: ["Figma", "UI/UX"],
     demoUrl: "https://www.figma.com/design/sQpS7UiCbsrtEOqhC257Ne/Untitled?node-id=0-1&p=f&t=NDR1Tumo6zGU2EH1-0",
     demoLabel: "Lihat Desain",
+    demoLabelEn: "View Design",
     repoUrl: null,
   },
 ];
@@ -417,17 +594,130 @@ export const listProyek = [
 export const expertiseList = [
   {
     icon: "ri-stack-line",
-    title: "Full-Stack Web & SaaS",
-    desc: "Membangun aplikasi web end-to-end dengan React, Next.js, TypeScript, Laravel, serta integrasi Supabase & MySQL.",
+    titleId: "Full-Stack Web & SaaS",
+    titleEn: "Full-Stack Web & SaaS",
+    descId:
+      "Membangun aplikasi web end-to-end dengan React, Next.js, TypeScript, Laravel, serta integrasi Supabase & MySQL.",
+    descEn:
+      "Building end-to-end web applications with React, Next.js, TypeScript, Laravel, and Supabase/MySQL databases.",
   },
   {
     icon: "ri-smartphone-line",
-    title: "PWA & Mobile-Ready",
-    desc: "Mengembangkan aplikasi offline-first (IndexedDB, Service Worker) hingga packaging Android dengan Capacitor.",
+    titleId: "PWA & Mobile-Ready",
+    titleEn: "PWA & Mobile-Ready",
+    descId:
+      "Mengembangkan aplikasi offline-first (IndexedDB, Service Worker) hingga packaging Android dengan Capacitor.",
+    descEn:
+      "Engineering offline-first apps (IndexedDB, Service Workers) through to native Android packaging with Capacitor.",
   },
   {
     icon: "ri-sparkling-2-line",
-    title: "AI & Integrasi API",
-    desc: "Mengintegrasikan model AI (Gemini), bot Telegram, REST API, serta analitik data ke dalam produk nyata.",
+    titleId: "AI & Integrasi API",
+    titleEn: "AI & API Integration",
+    descId:
+      "Mengintegrasikan model AI (Gemini), bot Telegram, REST API, serta analitik data ke dalam produk nyata.",
+    descEn:
+      "Integrating AI models (Gemini), Telegram bots, REST APIs, and data analytics into real-world products.",
   },
 ];
+
+export const experienceList = [
+  {
+    id: 1,
+    type: "work",
+    period: "Nov 2025 – Jan 2026",
+    roleId: "IT Infrastructure Internship",
+    roleEn: "IT Infrastructure Internship",
+    org: "PT Angkasa Pura II",
+    descId:
+      "Berperan dalam pemeliharaan infrastruktur TI bandara, meliputi maintenance server, pemantauan jaringan, troubleshooting perangkat TI, serta penyusunan dokumentasi teknis untuk menjaga operasional yang aman dan stabil.",
+    descEn:
+      "Supported airport IT infrastructure operations including server maintenance, network monitoring, IT equipment troubleshooting, and technical documentation for stable, secure operations.",
+    tags: ["Server Maintenance", "Network Monitoring", "IT Troubleshooting"],
+  },
+  {
+    id: 2,
+    type: "work",
+    period: "Sep 2025 – Jan 2026",
+    roleId: "Software Development Internship (Remote)",
+    roleEn: "Software Development Internship (Remote)",
+    org: "PT Winnicode Garuda Teknologi",
+    descId:
+      "Terlibat penuh dalam siklus pengembangan software (UI/UX, front-end, back-end, database, integrasi API, keamanan, testing, dan CI/CD) serta membangun platform mentoring real-time Aeterna Mentoring.",
+    descEn:
+      "Contributed across the full SDLC (UI/UX, frontend, backend, database, API integration, security, testing, CI/CD) and built the real-time Aeterna Mentoring platform end-to-end.",
+    tags: ["React", "Laravel", "MySQL", "CI/CD"],
+  },
+  {
+    id: 3,
+    type: "program",
+    period: "Jul 2025 – Jan 2026",
+    roleId: "Asah Cohort — React & Back-End with AI",
+    roleEn: "Asah Cohort — React & Back-End with AI",
+    org: "Dicoding x Accenture",
+    descId:
+      "Program pelatihan teknologi bersertifikat industri yang berfokus pada React modern, pengembangan backend REST API, dan integrasi AI — membangun generator soal otomatis berbasis materi pada platform LearnCheck!.",
+    descEn:
+      "Industry-certified training program focused on modern React, backend API engineering, and AI integration — developing automated course-based quiz generation for LearnCheck!.",
+    tags: ["React", "Node.js", "REST API", "Gemini AI"],
+  },
+  {
+    id: 4,
+    type: "program",
+    period: "Feb 2025 – Mar 2025",
+    roleId: "Peserta Data Science",
+    roleEn: "Data Science Participant",
+    org: "Digital Talent Scholarship (Kominfo)",
+    descId:
+      "Pelatihan intensif data science berbasis Python yang mencakup data preprocessing, exploratory data analysis (EDA), pemodelan statistik, dan dasar machine learning melalui studi kasus.",
+    descEn:
+      "Intensive Python-based data science training covering data preprocessing, exploratory data analysis (EDA), statistical modeling, and machine learning fundamentals.",
+    tags: ["Python", "EDA", "Machine Learning"],
+  },
+  {
+    id: 5,
+    type: "program",
+    period: "Des 2024 – Apr 2025",
+    roleId: "Peserta Pengembangan Aplikasi",
+    roleEn: "App Development Participant",
+    org: "Google Developer Groups on Campus (UNM)",
+    descId:
+      "Mengikuti pembelajaran intensif dan mengembangkan proyek aplikasi bersama mentor berpengalaman serta kolaborasi tim lintas teknologi.",
+    descEn:
+      "Completed intensive online mentorship and collaborative app development projects alongside experienced engineering mentors.",
+    tags: ["Software Engineering", "Team Collaboration"],
+  },
+  {
+    id: 6,
+    type: "program",
+    period: "Feb 2024 – Jun 2024",
+    roleId: "Pertukaran Mahasiswa Merdeka",
+    roleEn: "Merdeka Student Exchange Program",
+    org: "Telkom University",
+    descId:
+      "Mempelajari topik lanjutan di bidang AI, pengembangan web, analisis data, data mining, dan jaringan komputer, sekaligus aktif dalam proyek sosial dan desain grafis.",
+    descEn:
+      "Studied advanced topics in AI, web development, data analysis, data mining, and computer networks while contributing to social and design initiatives.",
+    tags: ["AI", "Web Development", "Data Mining"],
+  },
+];
+
+export const educationInfo = {
+  university: "Universitas Dinamika Bangsa – Jambi",
+  universityEn: "Dinamika Bangsa University – Jambi",
+  degreeId: "S1 Teknik Informatika",
+  degreeEn: "Bachelor's Degree in Informatics Engineering",
+  period: "2022 – 2026",
+  gpa: "3.90 / 4.00",
+  thesisId:
+    "Perancangan Sistem Kuis Adaptif Berbasis Model Generative Artificial Intelligence pada Platform LearnCheck",
+  thesisEn:
+    "Design of an Adaptive Quiz System Based on Generative Artificial Intelligence Models on the LearnCheck Platform",
+  courses: [
+    "Full-Stack Development",
+    "Web & App Programming",
+    "Machine Learning",
+    "Data Science",
+    "UI/UX Design",
+  ],
+};
