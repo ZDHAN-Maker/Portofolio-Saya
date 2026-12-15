@@ -1,134 +1,282 @@
-import DataImage, { listTools, listProyek } from "./data";
+import { useState, useEffect } from "react";
+import DataImage, {
+  listTools,
+  toolCategories,
+  listProyek,
+  projectCategories,
+  expertiseList,
+} from "./data";
+import ProjectModal from "./component/ProjectModal";
+
+const EMAIL = "zidanapriansyah23@gmail.com";
 
 function App() {
+  const [selectedToolCat, setSelectedToolCat] = useState("Semua");
+  const [selectedProjectCat, setSelectedProjectCat] = useState("Semua");
+  const [showAllProjects, setShowAllProjects] = useState(false);
+  const [activeProject, setActiveProject] = useState(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [showTopBtn, setShowTopBtn] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowTopBtn(window.scrollY > 450);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const filteredTools =
+    selectedToolCat === "Semua"
+      ? listTools
+      : listTools.filter((tool) => tool.kategori === selectedToolCat);
+
+  const filteredProjects =
+    selectedProjectCat === "Semua"
+      ? listProyek
+      : listProyek.filter((proyek) => proyek.kategori === selectedProjectCat);
+
+  const visibleProjects =
+    selectedProjectCat === "Semua" && !showAllProjects
+      ? filteredProjects.slice(0, 6)
+      : filteredProjects;
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      setCopiedEmail(false);
+    }
+  };
+
   return (
     <>
       {/* Hero / Beranda */}
       <section
         id="beranda"
-        className="hero grid md:grid-cols-2 items-center pt-8 sm:pt-12 gap-8 lg:gap-12 grid-cols-1 w-full"
+        className="pt-10 sm:pt-14 pb-12 grid lg:grid-cols-12 items-center gap-10 lg:gap-8"
       >
-        <div className="min-w-0 animate__animated animate__fadeInUp">
-          <div className="flex items-center gap-3 mb-6 bg-zinc-800/90 border border-zinc-700/60 w-fit max-w-full px-4 py-3 rounded-2xl">
-            <img
-              src={DataImage.HeroImage}
-              alt="M. Zidhan Apriansyah"
-              className="w-10 h-10 object-cover rounded-md shrink-0"
-              loading="lazy"
-            />
-            <p className="text-sm sm:text-base lg:text-lg text-zinc-200 min-w-0">
-              &ldquo;Error is not the end, but the beginning of learning.&rdquo; 😊
-            </p>
+        <div className="lg:col-span-7 min-w-0 animate-fade-slow">
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-xs sm:text-sm font-medium mb-6">
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            Available for Work · Full-Stack &amp; AI Developer
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl/tight font-bold mb-5">
-            Hi, Nama Saya M. Zidhan Apriansyah
+
+          <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem]/tight font-bold tracking-tight text-white mb-4">
+            Hi, Saya{" "}
+            <span className="bg-gradient-to-r from-violet-400 via-fuchsia-300 to-indigo-400 bg-clip-text text-transparent">
+              M. Zidhan Apriansyah
+            </span>
           </h1>
-          <p className="text-sm sm:text-base/loose mb-7 text-zinc-400">
-            Selalu mencapai target dalam menjalankan tugas, memiliki keterampilan interpersonal yang baik, dan menjunjung tinggi etos kerja yang positif; berpengalaman dalam pengembangan perangkat lunak, pemeliharaan server, pemecahan masalah TI, dan integrasi API, dengan keahlian di bidang UI/UX, pengembangan front-end dan back-end, basis data, serta analisis data; cepat belajar, mudah beradaptasi, mampu bekerja baik dalam tim maupun secara mandiri, serta bersedia ditugaskan ke lokasi mana pun.
+
+          <p className="text-base sm:text-lg/relaxed text-zinc-400 max-w-2xl mb-7">
+            Pengembang perangkat lunak yang fokus membangun aplikasi web modern, PWA offline-first, sistem ERP, dan integrasi AI — cepat belajar, rapi secara arsitektur, dan siap berkolaborasi di tim maupun mandiri.
           </p>
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+
+          <div className="flex flex-wrap items-center gap-3 mb-7">
             <a
               href="/CV M. Zidhan Apriansyah.pdf"
               download
-              className="bg-violet-700 px-5 py-3.5 rounded-xl font-medium hover:bg-violet-600 transition-colors inline-flex items-center gap-2"
+              className="bg-violet-600 hover:bg-violet-500 px-5 py-3 rounded-xl font-medium text-sm sm:text-base text-white transition-all duration-300 shadow-lg shadow-violet-600/25 inline-flex items-center gap-2"
             >
-              Download CV <i className="ri-download-line ri-lg" />
+              <i className="ri-download-line text-lg" />
+              Download CV
             </a>
             <a
               href="#proyek"
-              className="bg-zinc-800 border border-zinc-700 px-5 py-3.5 rounded-xl font-medium hover:bg-zinc-700 transition-colors inline-flex items-center gap-2"
+              className="bg-white/5 hover:bg-white/10 border border-white/10 px-5 py-3 rounded-xl font-medium text-sm sm:text-base text-zinc-100 transition-all duration-300 inline-flex items-center gap-2"
             >
-              Lihat Proyek <i className="ri-arrow-down-line ri-lg" />
+              Lihat Proyek
+              <i className="ri-arrow-down-line text-lg" />
             </a>
+            <div className="flex items-center gap-2 sm:ml-1">
+              <a
+                href="https://github.com/ZDHAN-Maker"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="h-11 w-11 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-violet-500/40 flex items-center justify-center text-zinc-300 hover:text-white transition-all duration-300"
+              >
+                <i className="ri-github-fill text-xl" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/m-zidhan-apriansyah-0b05a033a/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="h-11 w-11 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-violet-500/40 flex items-center justify-center text-zinc-300 hover:text-white transition-all duration-300"
+              >
+                <i className="ri-linkedin-fill text-xl" />
+              </a>
+            </div>
+          </div>
+
+          <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-white/10 bg-zinc-900/70 backdrop-blur-md text-xs sm:text-sm text-zinc-300">
+            <i className="ri-double-quotes-l text-violet-400 text-base shrink-0" />
+            <span>Error is not the end, but the beginning of learning.</span>
           </div>
         </div>
-        <img
-          src={DataImage.HeroImage}
-          alt="Foto profil M. Zidhan Apriansyah"
-          className="w-full max-w-[360px] sm:max-w-[440px] lg:max-w-[500px] mx-auto md:ml-auto rounded-2xl animate__animated animate__fadeInUp"
-          loading="lazy"
-        />
-      </section>
 
-      {/* Tentang */}
-      <section className="tentang mt-24 sm:mt-32 py-10" id="tentang">
-        <div
-          className="w-full p-6 sm:p-10 bg-zinc-800/90 border border-zinc-700/50 rounded-xl"
-          data-aos="fade-up"
-          data-aos-duration="800"
-          data-aos-once="true"
-        >
-          <img
-            src={DataImage.HeroImage}
-            alt="M. Zidhan Apriansyah"
-            className="w-12 h-12 object-cover rounded-md mb-6 sm:hidden"
-            loading="lazy"
-          />
-          <p className="text-base sm:text-xl/loose mb-8 text-zinc-200">
-            Saya senang mengeksplorasi ide-ide baru dan terus mencari peluang untuk berkembang, terutama di bidang-bidang seperti analisis data, pemrograman, dan pengembangan aplikasi. Saya percaya bahwa mempelajari teknologi bukan hanya sekadar keterampilan, tetapi juga cara untuk membentuk masa depan. Saya didorong oleh rasa ingin tahu, dipandu oleh tujuan, dan selalu ingin terhubung dengan orang lain di industri teknologi yang memiliki visi yang sama untuk menciptakan dampak yang berarti melalui inovasi digital.
-          </p>
-          <div className="flex flex-wrap items-center justify-between gap-6">
-            <img
-              src={DataImage.HeroImage}
-              alt="M. Zidhan Apriansyah"
-              className="w-12 h-12 object-cover rounded-md sm:block hidden"
-              loading="lazy"
+        {/* Modern Framed Profile */}
+        <div className="lg:col-span-5 flex justify-center lg:justify-end animate-fade-slow-delay">
+          <div className="relative w-full max-w-[300px] sm:max-w-[340px]">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-violet-600/30 via-fuchsia-500/15 to-indigo-500/30 blur-2xl"
             />
-            <div className="flex items-center gap-8">
-              <div>
-                <h2 className="text-3xl sm:text-4xl font-bold mb-1">
-                  {listProyek.length} <span className="text-violet-500">+</span>
-                </h2>
-                <p className="text-sm sm:text-base text-zinc-400">Proyek Selesai</p>
+            <div className="relative rounded-3xl border border-white/15 bg-zinc-900/80 p-3 backdrop-blur-xl shadow-2xl">
+              <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl bg-zinc-800">
+                <img
+                  src={DataImage.HeroImage}
+                  alt="Foto profil M. Zidhan Apriansyah"
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
-              <div>
-                <h2 className="text-3xl sm:text-4xl font-bold mb-1">
-                  2 <span className="text-violet-500">+</span>
-                </h2>
-                <p className="text-sm sm:text-base text-zinc-400">Tahun Pengalaman</p>
+              <div className="mt-3 flex items-center justify-between px-1">
+                <div>
+                  <p className="text-sm font-semibold text-white">M. Zidhan Apriansyah</p>
+                  <p className="text-xs text-zinc-400">Web, PWA &amp; AI Builder</p>
+                </div>
+                <span className="px-2.5 py-1 rounded-lg bg-violet-500/15 border border-violet-500/30 text-violet-300 text-xs font-mono">
+                  {listProyek.length}+ Apps
+                </span>
               </div>
+            </div>
+
+            <div className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl border border-white/15 bg-zinc-900/90 backdrop-blur-xl shadow-xl absolute -left-8 bottom-14 animate-float-slow">
+              <i className="ri-code-s-slash-line text-violet-400 text-lg" />
+              <span className="text-xs font-medium text-zinc-200">
+                React · Next.js · Laravel
+              </span>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* Tools */}
-        <div className="tools mt-24 sm:mt-32">
-          <h2
-            className="text-3xl sm:text-4xl/snug font-bold mb-3"
-            data-aos="fade-up"
-            data-aos-duration="800"
-            data-aos-once="true"
-          >
-            Tools yang Dipakai
-          </h2>
-          <p
-            className="w-full max-w-4xl text-base/loose text-zinc-400"
-            data-aos="fade-up"
-            data-aos-duration="800"
-            data-aos-delay="150"
-            data-aos-once="true"
-          >
-            Berikut ini beberapa tools dan teknologi yang biasa saya gunakan dalam pengembangan aplikasi
+      {/* Tentang (Bento Grid) */}
+      <section className="mt-20 sm:mt-28 py-8" id="tentang">
+        <div className="mb-8" data-aos="fade-up">
+          <p className="text-xs font-mono uppercase tracking-widest text-violet-400 mb-2">
+            Tentang Saya
           </p>
-          <div className="tools-box mt-10 sm:mt-14 grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-4">
-            {listTools.map((tool, index) => (
+          <h2 className="text-3xl sm:text-4xl font-bold text-white">
+            Membangun Produk Digital yang Fungsional &amp; Terukur
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+          {/* Main Bio Card */}
+          <div
+            className="md:col-span-8 p-6 sm:p-8 rounded-2xl border border-white/10 bg-zinc-900/60 backdrop-blur-md flex flex-col justify-between"
+            data-aos="fade-up"
+          >
+            <p className="text-base sm:text-lg/relaxed text-zinc-300 mb-6">
+              Saya senang mengeksplorasi ide baru di bidang pemrograman, pengembangan aplikasi, pemeliharaan server, integrasi API, dan analisis data. Saya percaya teknologi bukan sekadar keterampilan teknis, tetapi sarana menciptakan dampak nyata melalui inovasi digital yang rapi dan mudah digunakan.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-zinc-400">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+                <i className="ri-award-line text-violet-400" />
+                Asah by Dicoding x Accenture
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+                <i className="ri-team-line text-violet-400" />
+                Siap Tim &amp; Mandiri
+              </span>
+            </div>
+          </div>
+
+          {/* Stats Bento Cards */}
+          <div className="md:col-span-4 grid grid-cols-2 md:grid-cols-1 gap-4">
+            <div
+              className="p-6 rounded-2xl border border-white/10 bg-zinc-900/60 backdrop-blur-md flex flex-col justify-center"
+              data-aos="fade-up"
+              data-aos-delay="150"
+            >
+              <span className="text-3xl sm:text-4xl font-bold text-white mb-1">
+                {listProyek.length}
+                <span className="text-violet-400">+</span>
+              </span>
+              <p className="text-xs sm:text-sm text-zinc-400">Proyek Selesai</p>
+            </div>
+            <div
+              className="p-6 rounded-2xl border border-white/10 bg-zinc-900/60 backdrop-blur-md flex flex-col justify-center"
+              data-aos="fade-up"
+              data-aos-delay="250"
+            >
+              <span className="text-3xl sm:text-4xl font-bold text-white mb-1">
+                2<span className="text-violet-400">+</span>
+              </span>
+              <p className="text-xs sm:text-sm text-zinc-400">Tahun Pengalaman</p>
+            </div>
+          </div>
+
+          {/* Expertise Cards */}
+          {expertiseList.map((item, idx) => (
+            <div
+              key={item.title}
+              className="md:col-span-4 p-6 rounded-2xl border border-white/10 bg-zinc-900/60 backdrop-blur-md hover:border-violet-500/40 transition-colors duration-500"
+              data-aos="fade-up"
+              data-aos-delay={idx * 120}
+            >
+              <div className="h-10 w-10 rounded-xl bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-300 mb-4">
+                <i className={`${item.icon} text-xl`} />
+              </div>
+              <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
+              <p className="text-sm/relaxed text-zinc-400">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Tools with Category Filter */}
+        <div className="tools mt-20 sm:mt-24">
+          <div
+            className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8"
+            data-aos="fade-up"
+          >
+            <div>
+              <p className="text-xs font-mono uppercase tracking-widest text-violet-400 mb-2">
+                Tech Stack
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white">
+                Tools &amp; Teknologi yang Dipakai
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {toolCategories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedToolCat(cat)}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-300 cursor-pointer ${
+                    selectedToolCat === cat
+                      ? "bg-violet-600 text-white shadow-md shadow-violet-600/20"
+                      : "bg-white/5 text-zinc-400 border border-white/10 hover:text-white hover:bg-white/10"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-3">
+            {filteredTools.map((tool) => (
               <div
-                className="flex items-center gap-3 p-3 border border-zinc-700/80 rounded-lg hover:bg-zinc-800 hover:border-zinc-600 transition-colors group"
                 key={tool.id}
-                data-aos="fade-up"
-                data-aos-duration="600"
-                data-aos-delay={(index % 4) * 80}
-                data-aos-once="true"
+                className="flex items-center gap-3 p-3 rounded-xl border border-white/10 bg-zinc-900/60 backdrop-blur-sm hover:bg-zinc-800/80 hover:border-violet-500/35 transition-all duration-500 group"
               >
                 <img
                   src={tool.gambar}
                   alt={tool.nama}
-                  className="w-12 h-12 object-contain bg-zinc-800 p-1.5 rounded-md group-hover:bg-zinc-900 shrink-0"
+                  className="w-11 h-11 object-contain bg-zinc-800/90 p-1.5 rounded-lg group-hover:scale-105 transition-transform duration-500 shrink-0"
                   loading="lazy"
                 />
                 <div className="min-w-0">
-                  <h3 className="font-bold truncate">{tool.nama}</h3>
-                  <p className="text-sm text-zinc-400 truncate">{tool.ket}</p>
+                  <h3 className="text-sm font-semibold text-white truncate">
+                    {tool.nama}
+                  </h3>
+                  <p className="text-xs text-zinc-400 truncate">{tool.ket}</p>
                 </div>
               </div>
             ))}
@@ -137,173 +285,318 @@ function App() {
       </section>
 
       {/* Proyek */}
-      <section className="proyek mt-24 sm:mt-32 py-10" id="proyek">
-        <h2
-          className="text-center text-3xl sm:text-4xl font-bold mb-2"
+      <section className="mt-20 sm:mt-28 py-8" id="proyek">
+        <div
+          className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10"
           data-aos="fade-up"
-          data-aos-duration="800"
-          data-aos-once="true"
         >
-          Proyek
-        </h2>
-        <p
-          className="text-base/loose text-center text-zinc-400 max-w-2xl mx-auto"
-          data-aos="fade-up"
-          data-aos-duration="800"
-          data-aos-once="true"
-        >
-          Berikut ini beberapa proyek pilihan yang telah saya bangun beserta live demo dan repository GitHub-nya
-        </p>
+          <div>
+            <p className="text-xs font-mono uppercase tracking-widest text-violet-400 mb-2">
+              Portofolio Karya
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-2">
+              Proyek Pilihan
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-400 max-w-xl">
+              Klik kartu untuk melihat detail lengkap, atau kunjungi Live Demo dan repository GitHub secara langsung.
+            </p>
+          </div>
 
-        <div className="proyek-box mt-10 sm:mt-14 grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-6">
-          {listProyek.map((proyek) => (
-            <article
-              key={proyek.id}
-              className="p-4 bg-zinc-800/90 border border-zinc-700/50 rounded-xl flex flex-col hover:border-violet-500/50 transition-colors"
-              data-aos="fade-up"
-              data-aos-duration="700"
-              data-aos-once="true"
+          {/* Category Filter */}
+          <div className="flex flex-wrap gap-2">
+            {projectCategories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => {
+                  setSelectedProjectCat(cat);
+                  setShowAllProjects(false);
+                }}
+                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-300 cursor-pointer ${
+                  selectedProjectCat === cat
+                    ? "bg-violet-600 text-white shadow-md shadow-violet-600/20"
+                    : "bg-white/5 text-zinc-400 border border-white/10 hover:text-white hover:bg-white/10"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-6">
+          {visibleProjects.map((proyek, idx) => {
+            const extraTools = proyek.tools.length > 4 ? proyek.tools.length - 4 : 0;
+            return (
+              <article
+                key={proyek.id}
+                data-aos="fade-up"
+                data-aos-delay={(idx % 3) * 120}
+                onClick={() => setActiveProject(proyek)}
+                className="group cursor-pointer p-4 rounded-2xl border border-white/10 bg-zinc-900/65 backdrop-blur-md flex flex-col hover:border-violet-500/50 hover:-translate-y-1 transition-all duration-500"
+              >
+                <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-zinc-950 border border-white/5">
+                  <img
+                    src={proyek.gambar}
+                    alt={proyek.nama}
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                    loading="lazy"
+                  />
+                  <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                    {proyek.featured && (
+                      <span className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-zinc-950/85 text-violet-300 border border-violet-500/35 backdrop-blur-sm">
+                        Featured
+                      </span>
+                    )}
+                    {proyek.demoUrl && (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono bg-zinc-950/85 text-emerald-300 border border-emerald-500/35 backdrop-blur-sm">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        Live
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex flex-col flex-1 pt-4">
+                  <div className="flex items-start justify-between gap-2 mb-2">
+                    <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-violet-300 transition-colors duration-300">
+                      {proyek.nama}
+                    </h3>
+                  </div>
+
+                  <p className="text-sm/relaxed text-zinc-400 mb-4 line-clamp-3 flex-1">
+                    {proyek.desk}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 mb-5">
+                    {proyek.tools.slice(0, 4).map((tool, index) => (
+                      <span
+                        className="py-1 px-2 text-xs border border-white/10 bg-white/5 rounded-md font-medium text-zinc-300"
+                        key={index}
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                    {extraTools > 0 && (
+                      <span className="py-1 px-2 text-xs border border-white/10 bg-white/5 rounded-md font-mono text-zinc-400">
+                        +{extraTools}
+                      </span>
+                    )}
+                  </div>
+
+                  <div
+                    className="mt-auto flex flex-wrap gap-2"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    {proyek.demoUrl && (
+                      <a
+                        href={proyek.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 min-w-[110px] bg-violet-600 hover:bg-violet-500 py-2.5 px-3 rounded-xl text-center text-xs sm:text-sm font-medium text-white transition-colors duration-300 inline-flex items-center justify-center gap-1.5"
+                      >
+                        <i className="ri-external-link-line" />
+                        {proyek.demoLabel || "Live Demo"}
+                      </a>
+                    )}
+                    {proyek.repoUrl && (
+                      <a
+                        href={proyek.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`flex-1 min-w-[110px] py-2.5 px-3 rounded-xl text-center text-xs sm:text-sm font-medium border transition-colors duration-300 inline-flex items-center justify-center gap-1.5 ${
+                          proyek.demoUrl
+                            ? "bg-white/5 border-white/10 hover:bg-white/10 text-zinc-100"
+                            : "bg-violet-600 border-violet-500/30 hover:bg-violet-500 text-white"
+                        }`}
+                      >
+                        <i className="ri-github-fill text-base" />
+                        GitHub
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {selectedProjectCat === "Semua" && filteredProjects.length > 6 && (
+          <div className="mt-10 text-center">
+            <button
+              type="button"
+              onClick={() => setShowAllProjects((prev) => !prev)}
+              className="px-6 py-3 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-violet-500/40 text-sm font-medium text-zinc-200 transition-all duration-300 inline-flex items-center gap-2 cursor-pointer"
             >
-              <div className="aspect-video w-full overflow-hidden rounded-lg bg-zinc-900">
-                <img
-                  src={proyek.gambar}
-                  alt={proyek.nama}
-                  className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
+              {showAllProjects
+                ? "Tampilkan Lebih Sedikit"
+                : `Lihat Semua Proyek (${filteredProjects.length})`}
+              <i
+                className={`${
+                  showAllProjects ? "ri-arrow-up-s-line" : "ri-arrow-down-s-line"
+                } text-lg`}
+              />
+            </button>
+          </div>
+        )}
+      </section>
+
+      {/* Kontak (2-Column Layout) */}
+      <section className="mt-20 sm:mt-28 py-8" id="kontak">
+        <div className="mb-10" data-aos="fade-up">
+          <p className="text-xs font-mono uppercase tracking-widest text-violet-400 mb-2">
+            Kontak
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-2">
+            Mari Berkolaborasi
+          </h2>
+          <p className="text-sm sm:text-base text-zinc-400 max-w-xl">
+            Punya ide proyek, peluang kerja, atau sekadar ingin berdiskusi? Kirim pesan langsung atau hubungi lewat kanal di bawah.
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-12 gap-6">
+          {/* Left Info Column */}
+          <div
+            className="lg:col-span-5 flex flex-col gap-4"
+            data-aos="fade-up"
+          >
+            <div className="p-6 rounded-2xl border border-white/10 bg-zinc-900/60 backdrop-blur-md">
+              <p className="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-2">
+                Email Langsung
+              </p>
+              <p className="text-sm sm:text-base font-medium text-white break-all mb-4">
+                {EMAIL}
+              </p>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="w-full py-2.5 px-4 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-sm font-medium text-zinc-200 transition-colors duration-300 inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <i className={copiedEmail ? "ri-check-line text-emerald-400" : "ri-file-copy-line"} />
+                {copiedEmail ? "Email Tersalin!" : "Salin Alamat Email"}
+              </button>
+            </div>
+
+            <div className="p-6 rounded-2xl border border-white/10 bg-zinc-900/60 backdrop-blur-md flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <p className="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-3">
+                  Tautan Sosial
+                </p>
+                <div className="flex flex-col gap-2.5">
+                  <a
+                    href="https://github.com/ZDHAN-Maker"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-3 rounded-xl border border-white/10 bg-white/5 hover:border-violet-500/40 hover:bg-white/10 transition-all duration-300 text-sm text-zinc-200"
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      <i className="ri-github-fill text-xl" />
+                      GitHub · ZDHAN-Maker
+                    </span>
+                    <i className="ri-arrow-right-up-line text-zinc-400" />
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/m-zidhan-apriansyah-0b05a033a/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-3 rounded-xl border border-white/10 bg-white/5 hover:border-violet-500/40 hover:bg-white/10 transition-all duration-300 text-sm text-zinc-200"
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      <i className="ri-linkedin-fill text-xl text-sky-400" />
+                      LinkedIn · M. Zidhan Apriansyah
+                    </span>
+                    <i className="ri-arrow-right-up-line text-zinc-400" />
+                  </a>
+                </div>
+              </div>
+              <p className="text-xs text-zinc-500">
+                Terbuka untuk posisi Full-Stack Developer, Frontend Engineer, dan proyek freelance.
+              </p>
+            </div>
+          </div>
+
+          {/* Right Form Column */}
+          <form
+            action={`https://formsubmit.co/${EMAIL}`}
+            method="POST"
+            className="lg:col-span-7 p-6 sm:p-8 rounded-2xl border border-white/10 bg-zinc-900/60 backdrop-blur-md"
+            autoComplete="off"
+            data-aos="fade-up"
+            data-aos-delay="150"
+          >
+            <div className="flex flex-col gap-5">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="nama" className="text-sm font-medium text-zinc-200">
+                    Nama Lengkap
+                  </label>
+                  <input
+                    id="nama"
+                    type="text"
+                    name="nama"
+                    placeholder="Masukkan Nama"
+                    className="w-full border border-white/10 bg-zinc-950/70 p-3 rounded-xl text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-violet-500 transition-colors"
+                    required
+                  />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="email" className="text-sm font-medium text-zinc-200">
+                    Email
+                  </label>
+                  <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    placeholder="nama@email.com"
+                    className="w-full border border-white/10 bg-zinc-950/70 p-3 rounded-xl text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-violet-500 transition-colors"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label htmlFor="pesan" className="text-sm font-medium text-zinc-200">
+                  Pesan
+                </label>
+                <textarea
+                  name="pesan"
+                  id="pesan"
+                  rows="5"
+                  className="w-full border border-white/10 bg-zinc-950/70 p-3 rounded-xl text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-violet-500 transition-colors"
+                  placeholder="Ceritakan kebutuhan atau pesanmu di sini..."
+                  required
                 />
               </div>
 
-              <div className="flex flex-col flex-1 pt-4">
-                <h3 className="text-xl sm:text-2xl font-bold mb-2">{proyek.nama}</h3>
-                <p className="text-sm sm:text-base/relaxed text-zinc-300 mb-4 flex-1">
-                  {proyek.desk}
-                </p>
-
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {proyek.tools.map((tool, index) => (
-                    <span
-                      className="py-1 px-2.5 text-xs sm:text-sm border border-zinc-600 bg-zinc-700/70 rounded-md font-medium text-zinc-200"
-                      key={index}
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-auto flex flex-wrap gap-2.5">
-                  {proyek.demoUrl && (
-                    <a
-                      href={proyek.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 min-w-[120px] bg-violet-700 py-2.5 px-3 rounded-lg text-center text-sm font-medium border border-violet-500/40 hover:bg-violet-600 transition-colors inline-flex items-center justify-center gap-1.5"
-                    >
-                      <i className="ri-external-link-line" />
-                      {proyek.demoLabel || "Live Demo"}
-                    </a>
-                  )}
-                  {proyek.repoUrl && (
-                    <a
-                      href={proyek.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`flex-1 min-w-[120px] py-2.5 px-3 rounded-lg text-center text-sm font-medium border transition-colors inline-flex items-center justify-center gap-1.5 ${
-                        proyek.demoUrl
-                          ? "bg-zinc-700/80 border-zinc-600 hover:bg-zinc-700 text-white"
-                          : "bg-violet-700 border-violet-500/40 hover:bg-violet-600 text-white"
-                      }`}
-                    >
-                      <i className="ri-github-fill text-base" />
-                      GitHub
-                    </a>
-                  )}
-                </div>
-              </div>
-            </article>
-          ))}
+              <button
+                type="submit"
+                className="bg-violet-600 hover:bg-violet-500 p-3.5 rounded-xl w-full font-semibold text-sm sm:text-base text-white cursor-pointer transition-colors duration-300 shadow-lg shadow-violet-600/20 inline-flex items-center justify-center gap-2"
+              >
+                <i className="ri-send-plane-line" />
+                Kirim Pesan
+              </button>
+            </div>
+          </form>
         </div>
       </section>
 
-      {/* Kontak Saya */}
-      <section className="kontak mt-24 sm:mt-32 py-10" id="kontak">
-        <h2
-          className="text-3xl sm:text-4xl mb-2 font-bold text-center"
-          data-aos="fade-up"
-          data-aos-duration="800"
-          data-aos-once="true"
+      {/* Project Detail Modal */}
+      <ProjectModal
+        project={activeProject}
+        onClose={() => setActiveProject(null)}
+      />
+
+      {/* Back to Top Button */}
+      {showTopBtn && (
+        <a
+          href="#beranda"
+          aria-label="Kembali ke atas"
+          className="fixed bottom-5 right-5 z-30 h-11 w-11 rounded-xl border border-white/15 bg-zinc-900/90 backdrop-blur-md text-zinc-200 hover:text-white hover:border-violet-500/50 hover:bg-violet-600/20 shadow-xl flex items-center justify-center transition-all duration-300"
         >
-          Kontak
-        </h2>
-        <p
-          className="text-base/loose text-center mb-10 text-zinc-400"
-          data-aos="fade-up"
-          data-aos-duration="800"
-          data-aos-delay="150"
-          data-aos-once="true"
-        >
-          Terhubung atau kolaborasi dengan saya
-        </p>
-        <form
-          action="https://formsubmit.co/zidanapriansyah23@gmail.com"
-          method="POST"
-          className="bg-zinc-800/90 border border-zinc-700/50 p-6 sm:p-10 w-full max-w-3xl mx-auto rounded-xl"
-          autoComplete="off"
-          data-aos="fade-up"
-          data-aos-duration="800"
-          data-aos-delay="250"
-          data-aos-once="true"
-        >
-          <div className="flex flex-col gap-5">
-            <div className="flex flex-col gap-2">
-              <label htmlFor="nama" className="font-semibold">
-                Nama Lengkap
-              </label>
-              <input
-                id="nama"
-                type="text"
-                name="nama"
-                placeholder="Masukkan Nama"
-                className="w-full border border-zinc-600 bg-zinc-900/60 p-3 rounded-lg focus:outline-none focus:border-violet-500"
-                required
-              />
-            </div>
-            <div className="flex flex-col gap-2">
-              <label htmlFor="email" className="font-semibold">
-                Email
-              </label>
-              <input
-                id="email"
-                type="email"
-                name="email"
-                placeholder="Masukkan Email"
-                className="w-full border border-zinc-600 bg-zinc-900/60 p-3 rounded-lg focus:outline-none focus:border-violet-500"
-                required
-              />
-            </div>
-            <div className="flex flex-col gap-2">
-              <label htmlFor="pesan" className="font-semibold">
-                Pesan
-              </label>
-              <textarea
-                name="pesan"
-                id="pesan"
-                rows="6"
-                className="w-full border border-zinc-600 bg-zinc-900/60 p-3 rounded-lg focus:outline-none focus:border-violet-500"
-                placeholder="Tulis pesan..."
-                required
-              />
-            </div>
-          </div>
-          <div className="text-center mt-6">
-            <button
-              type="submit"
-              className="bg-violet-700 p-3.5 rounded-lg w-full font-semibold cursor-pointer border border-violet-500/40 hover:bg-violet-600 transition-colors"
-            >
-              Kirim Pesan
-            </button>
-          </div>
-        </form>
-      </section>
+          <i className="ri-arrow-up-line text-xl" />
+        </a>
+      )}
     </>
   );
 }
